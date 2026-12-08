@@ -1,0 +1,17 @@
+[package]
+name = "cadview"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+[dependencies]
+cadkit = "=0.5.4"
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts", "glow"] }
+resvg = "=0.45.1"
+rfd = { version = "=0.15.3", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png","jpeg"] }
+roxmltree = "0.20"
+tempfile = "3"
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

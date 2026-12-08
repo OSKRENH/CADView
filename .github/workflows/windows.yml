@@ -1,0 +1,28 @@
+name: CADView Windows x64
+on:
+  push:
+    branches: [main]
+    paths: ['src/**','Cargo.toml','fixtures/**','.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    env:
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: '-C target-feature=+crt-static'
+    steps:
+      - uses: actions/checkout@v5
+      - run: cargo test --release --target x86_64-pc-windows-msvc
+      - run: cargo build --release --target x86_64-pc-windows-msvc
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist
+          Copy-Item target/x86_64-pc-windows-msvc/release/cadview.exe dist/CADView.exe
+          Copy-Item README.md dist/
+          Get-Item dist/CADView.exe | Select-Object Name,Length
+      - uses: actions/upload-artifact@v5
+        with:
+          name: CADView-0.1-Windows-x64
+          path: dist/
+          compression-level: 9
