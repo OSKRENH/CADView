@@ -5,7 +5,7 @@ use std::{path::{Path,PathBuf},fs,thread,sync::mpsc,collections::BTreeSet};
 fn load(path:&Path)->Result<String,String>{
  if fs::metadata(path).map_err(|e|e.to_string())?.len()>256*1024*1024{return Err("Файл больше 256 МБ".into())}
  let doc=cadkit::open(path).map_err(|e|e.to_string())?;
- cadkit::to_svg(&doc,&cadkit::SvgOptions::new()).map_err(|e|e.to_string())
+ Ok(cadkit::to_svg(&doc,&cadkit::SvgOptions::new()))
 }
 fn layers(svg:&str)->Vec<String>{
  let Ok(doc)=roxmltree::Document::parse(svg) else{return vec![]};
